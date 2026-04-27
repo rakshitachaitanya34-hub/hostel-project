@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    @apply bg-primary-50 text-gray-800 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-primary-50; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-500; }
+}
+
+@layer components {
+  /* ── Sidebar ── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-purple-200
+           hover:bg-sidebar-hover hover:text-white
+           transition-all duration-200 cursor-pointer text-sm font-medium;
+  }
+  .sidebar-link.active {
+    @apply bg-primary-600 text-white shadow-md;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-2xl shadow-card p-6 transition-shadow duration-200;
+  }
+  .card:hover { @apply shadow-card-hover; }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+           bg-primary-600 text-white font-semibold text-sm
+           hover:bg-primary-700 active:scale-95
+           transition-all duration-150 shadow-sm;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+           bg-white text-primary-700 font-semibold text-sm border border-primary-200
+           hover:bg-primary-50 active:scale-95
+           transition-all duration-150;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+           bg-red-600 text-white font-semibold text-sm
+           hover:bg-red-700 active:scale-95
+           transition-all duration-150;
+  }
+
+  /* ── Form Inputs ── */
+  .form-input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-gray-200
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent
+           text-sm bg-white transition duration-150;
+  }
+  .form-label {
+    @apply block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5;
+  }
+
+  /* ── Table ── */
+  .data-table { @apply w-full text-sm text-left; }
+  .data-table thead tr { @apply bg-primary-50 text-primary-700; }
+  .data-table thead th {
+    @apply px-4 py-3 font-semibold text-xs uppercase tracking-wider first:rounded-tl-xl last:rounded-tr-xl;
+  }
+  .data-table tbody tr {
+    @apply border-b border-gray-100 hover:bg-primary-50/60 transition-colors duration-100;
+  }
+  .data-table tbody td { @apply px-4 py-3 align-middle; }
+
+  /* ── Badge ── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-purple { @apply bg-primary-100 text-primary-700; }
+  .badge-green  { @apply bg-green-100 text-green-700; }
+}
+
+/* Login gradient background */
+.login-bg {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a78bfa 100%);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.35s ease both; }
